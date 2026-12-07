@@ -60,42 +60,47 @@ Every test first crashed with ArrayIndexOutOfBoundsException at line 21. Fixing 
 # Commit 4: Task 3 (sumRange)
 
 ## Which tests in Task3Test were failing before your fix?
--
+-only one test (testSumRangeReverseOrder) was failing before the fix, because the other two passed with using the smaller numbers first.
 
 ## What was the issue in the code?
--
+The problem was that the loop only works when start is the smaller number. Also, when the numbers come in backwards, it never runs.
 
 ## What change did you make to fix it?
--
+ I changed it so that before the loop the smaller number was in start and the bigger one in end
 
 ## How did the tests help guide your fix?
--
+- The Actual of 0 showed the loop never ran at all, which led me to the loop condition and backwards input.
+- After the fix, all 3 tests passed, which showed the fix worked for backwards order without breaking the normal and single-value cases.
 
 ---
 
 # Overall Reflection
 
 ## Which task was the easiest to fix? Why?
--
+- I felt that the first task was the easiest because the fix was simple (add the =).
 
 ## Which task was the most difficult? Why?
--
+- I felt the last one was most difficult because I sometimes struggle with loops and being that this was the last one, I did it later in the day and my brain was tired. haha
 
 ## How did Git help you track your progress through the debugging process?
--
+- It helped me remember where I left off when I had to split the assignment over multiple time frames
 
 ## Why is it important to make small, frequent commits when debugging code?
--
+-  So that you can avoid having to go back and repeat steps you already completed due to lost work and so that you can catch hidden bugs as you work through the issue at hand.
 
 ## What did you learn about using JUnit tests to guide debugging?
--
+- I learned that they can be helpful to track down errors that might be easily missed at first glance
 
 ---
 
 # Commit 5: Final Reflection
 
 ## What did you complete or update before making this final commit?
--
+- all 3 methods fixed (getGrade, sumEvenNumbers, sumRange)
+ -  all tests passing
+  - which parts of the README you filled in
 
 ## Why is it useful to document your work after completing a programming task?
--
+- It is useful because it helps future me: if I came back to this project in 6 months, would I remember why I changed > to >=? (not a chance)
+A teammate or instructor can see from commits and notes without asking me
+ 
