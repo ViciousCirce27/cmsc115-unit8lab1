@@ -98,7 +98,7 @@ The problem was that the loop only works when start is the smaller number. Also,
 ## What did you complete or update before making this final commit?
 - all 3 methods fixed (getGrade, sumEvenNumbers, sumRange)
  -  all tests passing
-  - which parts of the README you filled in
+  -
 
 ## Why is it useful to document your work after completing a programming task?
 - It is useful because it helps future me: if I came back to this project in 6 months, would I remember why I changed > to >=? (not a chance)
