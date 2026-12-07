@@ -1,36 +1,40 @@
 # Lab Reflection: Unit 8 Lab 1 - Git Version Control + Debugging (BuggyProgram)
 
 ## Student Name
-Enter your name here.
+Julia Nelson
 
 ## GitHub Repository URL
-Paste your GitHub repository URL here.
+https://github.com/ViciousCirce27/cmsc115-unit8lab1
 
 ---
 
 # Commit 1: Initial Commit
 
 ## What did you include in this commit?
--
+-I committed all 12 starter files exactly as they came, without changing any code: BuggyProgram, the 3 test files, README.md, reflection.md, pom.xml and the settings files. Message: "Initial commit: BuggyProgram starter with JUnit tests"
+Shared it to GitHub as cmsc115-unit8lab1
 
 ## What was the purpose of this commit?
--
+The purpose of this commit was to establish a baseline of the code that I will work with.
 
 ---
 
 # Commit 2: Task 1 (getGrade)
 
 ## Which tests in Task1Test were failing before your fix?
--
+Both tests failed: testGrades() and testEdges(). With the original code, a high score (like 95), should have been "Exceeds" but got "Meets".
+A middle score (like 85), should have been "Meets" but got "Exceeds".
+Exactly 90, should have been "Exceeds" but got "Exceeds" only by accident of the swap. Since 90 isn't > 90, it fell into the 80s branch. 
+Exactly 80, should have been "Meets" but got "Does Not Meet".
 
 ## What was the issue in the code?
--
+The method had two bugs. The labels for the top two tiers were swapped, so the highest scores returned "Meets" and the middle scores returned "Exceeds". The comparisons also used > instead of >=, so scores exactly on a cutoff (90 or 80) were put in the tier below where they belonged.
 
 ## What change did you make to fix it?
--
+I swapped the return values so scores of 90 and above return "Exceeds" and scores from 80 to 89 return "Meets". I also changed score > 90 to score >= 90 and score > 80 to score >= 80 so the cutoff scores are included in the higher tier. 
 
 ## How did the tests help guide your fix?
--
+The failing tests showed the expected output next to the actual output, which pointed straight at the problems. Seeing "Meets" where "Exceeds" was expected for a high score showed the labels were swapped. A failure at exactly 80 or 90 showed the boundary was wrong, which led to changing > to >=. After the fix, rerunning the tests and seeing them all pass confirmed the change worked without breaking the cases that were already correct.
 
 ---
 
