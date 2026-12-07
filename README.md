@@ -41,16 +41,19 @@ The failing tests showed the expected output next to the actual output, which po
 # Commit 3: Task 2 (sumEvenNumbers)
 
 ## Which tests in Task2Test were failing before your fix?
--
+All 3 tests failed: testSumEvenNumbers(), testOddNumbers() and testEmpty(). They all crashed with ArrayIndexOutOfBoundsException.
 
 ## What was the issue in the code?
--
+Task 2 had two bugs:
+
+- Loop went one step too far by using <= instead of <. Making all 3 tests crash with ArrayIndexOutOfBoundsException
+- Next, Sum started at 1 instead of 0, so then, even after fixing the crash, every result was 1 too high
 
 ## What change did you make to fix it?
--
+i <= values.length → i < values.length (line 20), and int sum = 1; → int sum = 0; (line 18)
 
 ## How did the tests help guide your fix?
--
+Every test first crashed with ArrayIndexOutOfBoundsException at line 21. Fixing that revealed a second (new) bug: Expected 0, Actual 1 on the empty array showed the sum started 1 too high
 
 ---
 
